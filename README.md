@@ -62,6 +62,31 @@ For a page with its own `<head>` and no layout, splice the rail in at serve time
 render html: helpers.redpen_inject(document).html_safe, layout: false
 ```
 
+## Holding the pen yourself
+
+The pill in the corner is the default. A host with its own toolbar can put the pen there:
+
+```erb
+<%= redpen_rail pill: false, stay_on: true, list: true, ignore: ".toolbar" %>
+```
+
+| Option | Default | |
+|---|---|---|
+| `pill` | `true` | `false` hides the pill. Your own control turns the pen on. |
+| `stay_on` | `false` | The pen stays on after a note, until it is turned off. |
+| `list` | `false` | Open notes in a panel beside the page, and a sheet at the bottom of a phone, instead of pins. Resolved notes leave. Set `--rp-list-top` to the height of your toolbar and `--rp-list-width` to taste. |
+| `ignore` | none | A selector for your own chrome, which the pen never picks. |
+
+Three attributes work on any element of the page, wherever it is and however often you re-render it:
+
+- `data-redpen-toggle` turns the pen on and off. The pen keeps its `aria-pressed` true to life, and `<html data-redpen-active>` is there for your stylesheet.
+- `data-redpen-finish` puts the pen down and lets the click carry on: for the button that acts on the notes.
+- `data-redpen-compose="#selector"`, with optional `data-redpen-snippet` and `data-redpen-body`, opens the composer on that element with those words in it.
+
+## What someone has typed
+
+A half-typed note is kept in the tab until it is saved or cancelled. It survives picking another element, turning the pen off and on, the notes repainting, and a reload. If your app replaces the page when a model finishes, look for `.redpen-composer[data-open]` first and offer the new page instead.
+
 ## Restyling
 
 Every colour and font is a CSS variable (`--rp-paper`, `--rp-red`, `--rp-mono`, …). Set them on `:root` in your own stylesheet; the gem's defaults sit in a cascade layer, so yours win whatever the load order. For deeper changes, `bin/rails generate redpen:views` copies the templates into `app/views/redpen/notes`, where they take precedence.

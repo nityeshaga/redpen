@@ -2,7 +2,7 @@
     snippet on the element are what the controller pins by: the DOM attribute is the state. %>
 <li id="<%= dom_id note %>" class="redpen-note <%= "redpen-note--resolved" if note.resolved? %>"
     data-redpen-target="note" data-note-selector="<%= note.selector %>" data-note-snippet="<%= note.snippet %>" data-note-fragment="<%= note.fragment %>"
-    data-action="click->redpen#stop">
+    data-action="click->redpen#stop click->redpen#show">
   <div class="redpen-note__head">
     <span class="redpen-note__number"></span>
     <span class="redpen-note__snippet" title="<%= note.snippet %>"><%= note.snippet.presence || note.selector %></span>

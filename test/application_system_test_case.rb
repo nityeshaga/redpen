@@ -1,5 +1,13 @@
 require "test_helper"
 
+# Chrome 159 refuses the "*" origin Capybara 3.40 clears cookies with between tests.
+module ClearsCookiesOnNewChrome
+  def execute_cdp(command, **params)
+    params[:origin] == "*" ? super("Network.clearBrowserCookies") : super
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend ClearsCookiesOnNewChrome
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1200, 900 ]
 

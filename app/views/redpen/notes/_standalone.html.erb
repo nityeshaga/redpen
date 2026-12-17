@@ -3,4 +3,4 @@
     and scripts were written for a plain browser, and the frame works without Drive. %>
 <%= javascript_inline_importmap_tag %>
 <script type="module">import { Turbo } from "@hotwired/turbo-rails"; Turbo.session.drive = false</script>
-<%= render "redpen/notes/rail", path: path %>
+<%= render "redpen/notes/rail", path: path, options: options %>

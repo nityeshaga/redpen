@@ -5,5 +5,6 @@ class PagesController < ApplicationController
 
   def show
     @slug = params[:slug]
+    @pen = @slug == "hosted" ? { pill: false, stay_on: true, list: true, ignore: ".bar" } : {}
   end
 end

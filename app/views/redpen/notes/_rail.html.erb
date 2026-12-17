@@ -1,9 +1,11 @@
+<% options = local_assigns.fetch(:options, {}) %>
 <%# The red pen. The frame pulls the page's notes after the page paints, so the page
     itself carries only this: a stylesheet link, a module tag, an empty frame. The
     controller lives on the frame, which survives every re-render of its contents. %>
 <%= stylesheet_link_tag "redpen" %>
 <%= javascript_import_module_tag "redpen" %>
-<turbo-frame id="redpen_notes" src="<%= redpen.notes_path(path: path) %>" class="redpen"
+<turbo-frame id="redpen_notes" src="<%= redpen.notes_path(path: path) %>" class="<%= class_names "redpen", "redpen--list": options[:list], "redpen--no-pill": options[:pill] == false %>"
              data-controller="redpen"
+             data-redpen-stay-on-value="<%= options.fetch(:stay_on, false) %>" data-redpen-list-value="<%= options.fetch(:list, false) %>" data-redpen-ignore-value="<%= options[:ignore] %>"
              data-action="turbo:frame-load->redpen#pin resize@window->redpen#pin hashchange@window->redpen#pin animationend@document->redpen#pin keydown@document->redpen#keydown">
 </turbo-frame>

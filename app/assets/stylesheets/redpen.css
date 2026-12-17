@@ -115,3 +115,33 @@ html:has(.redpen[data-redpen-active]) body { cursor: crosshair; }
   .redpen-toggle { right: 12px; bottom: 12px; }
   .redpen-orphans { right: 12px; left: 12px; width: auto; }
 }
+
+/* The pen in the host's own control: no pill in the corner. */
+.redpen--no-pill .redpen-toggle { display: none; }
+
+/* Notes as a list beside the page instead of pins on it. The panel is there while the pen
+   is on, while a note is being written, and while there are open notes. A host with a bar
+   across the top sets --rp-list-top to its height. */
+.redpen--list .redpen-layer {
+  display: none; position: fixed; inset: var(--rp-list-top, 0px) 0 0 auto;
+  width: var(--rp-list-width, 360px); height: auto; padding: 22px; overflow: auto; overscroll-behavior: contain;
+  border-left: 1px solid var(--rp-line); background: var(--rp-paper); color: var(--rp-ink);
+}
+.redpen--list[data-redpen-active] .redpen-layer,
+.redpen--list .redpen-layer:has(.redpen-note:not(.redpen-note--resolved), .redpen-composer[data-open]) { display: block; }
+.redpen--list .redpen-note, .redpen--list .redpen-composer[data-open] { position: static; width: auto; max-width: none; margin-bottom: 10px; box-shadow: none; }
+.redpen--list .redpen-note { display: block; cursor: pointer; }
+.redpen--list .redpen-note--resolved, .redpen--list .redpen-note__number { display: none; }
+
+@media (max-width: 640px) {
+  .redpen--list .redpen-layer {
+    inset: auto 0 var(--rp-keyboard, 0px) 0; width: auto; max-height: min(60vh, 60dvh); padding: 20px;
+    border-left: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -8px 40px rgba(0, 0, 0, .2);
+  }
+  /* One thing at a time: the note being written, or the list. */
+  .redpen--list .redpen-layer:has(.redpen-composer[data-open]) .redpen-notes,
+  .redpen--list[data-redpen-active] .redpen-notes { display: none; }
+  .redpen--list[data-redpen-active] .redpen-layer:not(:has(.redpen-composer[data-open])) { display: none; }
+  .redpen--list .redpen-composer[data-open] { margin: 0; padding: 0; border: 0; }
+  .redpen--list .redpen-composer textarea { font-size: 16px; }
+}

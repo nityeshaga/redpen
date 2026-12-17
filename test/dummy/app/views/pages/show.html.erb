@@ -1,3 +1,10 @@
+<% if @pen&.any? %>
+  <nav class="bar">
+    <button type="button" data-redpen-toggle>Change something</button>
+    <button type="button" data-redpen-compose="#page > h1" data-redpen-snippet="Page hosted" data-redpen-body="Add a quote: ">Answer</button>
+    <a href="/pages/about">Elsewhere</a>
+  </nav>
+<% end %>
 <main id="page">
   <h1>Page <%= @slug %></h1>
   <p class="intro">The first paragraph of the page, which someone may want shorter.</p>
